@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cats - Your Perfect Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🐱';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: slideDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Facts Grid */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .fact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .fact-card h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Breeds Section */
+        .breeds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .breed-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .breed-card:hover {
+            transform: scale(1.05);
+        }
+
+        .breed-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .breed-content {
+            padding: 25px;
+        }
+
+        .breed-trait {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .breed-trait::before {
+            content: '🐾';
+            position: absolute;
+            left: 0;
+        }
+
+        /* Care Tips */
+        .care-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .tip-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .tip-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .love {
+            color: #e91e63;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .facts-grid,
+            .breeds-grid,
+            .care-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>🐱 Discover the World of Cats</h1>
+        <p>Your Perfect Companion Awaits - Independent, Affectionate, and Absolutely Adorable</p>
+        <a href="#facts" class="cta-button">Learn More</a>
+    </div>
+
+    <!-- Interesting Facts Section -->
+    <section id="facts">
+        <div class="container">
+            <h2>Why Cats Make Amazing Pets</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🏠</div>
+                    <h3>Low-Maintenance Companions</h3>
+                    <p>Cats are independent yet affectionate, requiring less constant supervision than many other pets. They fit perfectly into modern indoor living spaces, making them ideal for busy households.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">💕</div>
+                    <h3>Soothing Purrs</h3>
+                    <p>The rhythmic purr of a cat isn't just adorable—it's therapeutic! Cats use purrs to communicate "please keep still and pay attention to me," creating a unique bond with their humans.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🎭</div>
+                    <h3>Expressive Communicators</h3>
+                    <p>With their meows, body language, and facial expressions, cats communicate their needs clearly. Unlike their wild relatives, domestic cats have developed more varied vocalizations specifically for humans!</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🦁</div>
+                    <h3>Wild at Heart</h3>
+                    <p>Despite thousands of years living with humans, cats retain fascinating traits from their wild ancestors—strong hunting instincts, meticulous self-grooming, and that mysterious independent streak.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Adaptable Social Nature</h3>
+                    <p>Cats can thrive as solitary pets or in small groups, adapting their behavior based on environment and human presence. Over 45 million U.S. households already call cats family!</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">✨</div>
+                    <h3>Self-Sufficient Groomers</h3>
+                    <p>Cats are meticulous about their hygiene, spending up to 50% of their waking hours grooming themselves. This natural cleanliness means less work for you!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Breeds Section -->
+    <section id="breeds">
+        <div class="container">
+            <h2>Popular Cat Breeds</h2>
+            <div class="breeds-grid">
+                <div class="breed-card">
+                    <div class="breed-header">Persian</div>
+                    <div class="breed-content">
+                        <div class="breed-trait"><strong>Temperament:</strong> Playful yet placid</div>
+                        <div class="breed-trait"><strong>Personality:</strong> Easygoing, mellow, and highly affectionate</div>
+                        <div class="breed-trait"><strong>Coat:</strong> Long-haired, requires regular grooming</div>
+                        <div class="breed-trait"><strong>Best For:</strong> Calm households seeking a loving lap cat</div>
+                    </div>
+                </div>
+
+                <div class="breed-card">
+                    <div class="breed-header">Ragdoll</div>
+                    <div class="breed-content">
+                        <div class="breed-trait"><strong>Temperament:</strong> Loving, gentle, calm, and sociable</div>
+                        <div class="breed-trait"><strong>Size:</strong> Medium to large</div>
+                        <div class="breed-trait"><strong>Coat:</strong> Semi-long, silky fur</div>
+                        <div class="breed-trait"><strong>Special Trait:</strong> Surprisingly trainable and dog-like!</div>
+                    </div>
+                </div>
+
+                <div class="breed-card">
+                    <div class="breed-header">Siamese</div>
+                    <div class="breed-content">
+                        <div class="breed-trait"><strong>Temperament:</strong> Intelligent and highly vocal</div>
+                        <div class="breed-trait"><strong>Appearance:</strong> Slim with striking blue eyes</div>
+                        <div class="breed-trait"><strong>Personality:</strong> Seeks constant attention and closeness</div>
+                        <div class="breed-trait"><strong>Best For:</strong> Owners who want an interactive, talkative companion</div>
+                    </div>
+                </div>
+
+                <div class="breed-card">
+                    <div class="breed-header">Maine Coon</div>
+                    <div class="breed-content">
+                        <div class="breed-trait"><strong>Nickname:</strong> "Gentle Giant"</div>
+                        <div class="breed-trait"><strong>Temperament:</strong> Dog-like, tolerant, and playful</div>
+                        <div class="breed-trait"><strong>Size:</strong> One of the largest domestic cat breeds</div>
+                        <div class="breed-trait"><strong>Best For:</strong> Families with children, very adaptable</div>
+                    </div>
+                </div>
+
+                <div class="breed-card">
+                    <div class="breed-header">Abyssinian</div>
+                    <div class="breed-content">
+                        <div class="breed-trait"><strong>Temperament:</strong> Busy, active, and agenda-driven</div>
+                        <div class="breed-trait"><strong>Coat:</strong> Short-haired with beautiful ticked pattern</div>
+                        <div class="breed-trait"><strong>Energy:</strong> High - needs regular play and stimulation</div>
+                        <div class="breed-trait"><strong>Best For:</strong> Active households seeking an energetic friend</div>
+                    </div>
+                </div>
+
+                <div class="breed-card">
+                    <div class="breed-header">Bengal</div>
+                    <div class="breed-content">
+                        <div class="breed-trait"><strong>Temperament:</strong> High-energy and inquisitive</div>
+                        <div class="breed-trait"><strong>Activity:</strong> Thrives on active play and climbing</div>
+                        <div class="breed-trait"><strong>Special Trait:</strong> Impressive jumping ability</div>
+                        <div class="breed-trait"><strong>Best For:</strong> Experienced owners who love interactive play</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Care Tips Section -->
+    <section id="care">
+        <div class="container">
+            <h2>Essential Cat Care Tips</h2>
+            <div class="care-tips">
+                <div class="tip-card">
+                    <span class="tip-icon">🍽️</span>
+                    <h3>Nutrition</h3>
+                    <p>Feed high-quality, age-appropriate food with animal-based protein. Cats are obligate carnivores! Serve 2-3 measured meals daily and always provide fresh water.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-icon">✂️</span>
+                    <h3>Grooming</h3>
+                    <p>Brush several times weekly to reduce hairballs and keep coats glossy. Trim nails regularly and check ears for cleanliness. Long-haired breeds need daily brushing!</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-icon">🏥</span>
+                    <h3>Health Care</h3>
+                    <p>Schedule routine vet visits for vaccinations, parasite control, and dental checks. Regular weight monitoring and dental care keep your cat healthy for years to come.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-icon">🎾</span>
+                    <h3>Mental Stimulation</h3>
+                    <p>Daily interactive play with toys, scratching posts, and climbing structures is essential. Keep cats mentally engaged and physically active to prevent boredom.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-icon">🚽</span>
+                    <h3>Litter Box</h3>
+                    <p>Maintain one box per cat plus one extra! Place in quiet, accessible locations. Keep them clean—cats are fastidious and won't use dirty boxes.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-icon">🏡</span>
+                    <h3>Safe Environment</h3>
+                    <p>Create a safe indoor space or secure outdoor enclosure. Remove toxic plants, secure windows, and provide cozy hiding spots for your feline friend.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Made with <span class="love">❤️</span> for Cat Lovers Everywhere</p>
+            <p>© 2026 Cats Website | Your Perfect Companion Awaits</p>
+            <p style="margin-top: 20px; font-size: 2rem;">🐾 😺 🐱 😻 😹</p>
+        </div>
+    </footer>
+</body>
+</html>
